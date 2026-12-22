@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Dina Shawon AI</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#19283d;--line:#293b54;--txt:#edf4ff;--muted:#9db0c9;--blue:#65a9ff;--green:#45d6a0;--red:#ff7d89}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d31);color:var(--txt);font:15px system-ui,"Noto Sans Bengali",sans-serif}
+header{padding:18px 16px 14px;background:#101827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#2862a8,#7b5ce1);display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}.tag{font-size:11px;color:#a9d1ff;letter-spacing:1.3px}
+main{max-width:1000px;margin:auto;padding:16px 14px 90px}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0}.tabs button{white-space:nowrap}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;background:#263c59;color:white;font-weight:650;cursor:pointer}
+button.active,.primary{background:linear-gradient(120deg,#347fce,#6657c9)}button.danger{background:#63313d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}.stat{font-size:23px;font-weight:800;margin-top:6px}.statlabel{color:var(--muted);font-size:12px}
+h2{font-size:18px;margin:6px 0 14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.stack{display:grid;gap:9px}
+input,textarea,select{width:100%;background:#0d1828;border:1px solid var(--line);color:var(--txt);padding:12px;border-radius:10px;font:inherit}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.field{margin-bottom:10px}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.positive{color:var(--green)}.negative{color:var(--red)}
+.hidden{display:none!important}.chatlog{height:300px;overflow:auto;background:#0d1828;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.bubble{max-width:90%;padding:10px 12px;border-radius:13px;margin:8px 0;white-space:pre-wrap}.bot{background:#1d3450}.user{background:#315b91;margin-left:auto}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:9px;background:#101827;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">DS</div><div><h1>DINA SHAWON AI</h1><div class="tag">YOUR SMART BUSINESS ASSISTANT</div></div></div></header>
+<main>
+<div class="tabs" id="tabs">
+<button class="active" data-page="home">হোম</button><button data-page="chat">AI Assistant</button><button data-page="products">পণ্য</button><button data-page="sales">বিক্রি</button><button data-page="expenses">খরচ</button><button data-page="customers">কাস্টমার</button><button data-page="reports">রিপোর্ট</button>
+</div>
+<section id="home">
+<h2>ব্যবসার ড্যাশবোর্ড</h2>
+<div class="grid">
+<div class="card"><div class="statlabel">মোট বিক্রি</div><div class="stat" id="totalSales">৳0</div></div>
+<div class="card"><div class="statlabel">মোট খরচ</div><div class="stat" id="totalExpenses">৳0</div></div>
+<div class="card"><div class="statlabel">লাভ / লোকসান</div><div class="stat" id="profit">৳0</div></div>
+<div class="card"><div class="statlabel">পণ্য</div><div class="stat" id="productCount">0</div></div>
+</div>
+<div class="card"><div class="row"><h2>দ্রুত কাজ</h2><span class="muted">Quick actions</span></div><div class="grid"><button onclick="showPage('sales')">＋ বিক্রি যোগ</button><button onclick="showPage('expenses')">＋ খরচ যোগ</button><button onclick="showPage('products')">＋ পণ্য যোগ</button><button onclick="showPage('chat')">AI-কে জিজ্ঞেস করো</button></div></div>
+<div class="card"><h2>সাম্প্রতিক কার্যক্রম</h2><div id="recent" class="muted">এখনো কোনো তথ্য নেই।</div></div>
+<div class="card"><b>তথ্য সংরক্ষণ</b><p class="muted">তোমার তথ্য এই ডিভাইসের ব্রাউজারে সেভ হবে। ব্রাউজারের ডেটা মুছে ফেললে তথ্য হারাতে পারে। নিয়মিত Export Backup রাখো।</p><button onclick="exportData()">ডেটা ব্যাকআপ ডাউনলোড</button></div>
+</section>
+<section id="chat" class="hidden"><h2>Dina Shawon AI Assistant</h2><div class="card"><p class="muted">আমি তোমার ব্যবসার হিসাব, বিক্রি, লাভ এবং পরিকল্পনা নিয়ে সাহায্য করতে পারি। এই সংস্করণে অফলাইন নিয়মভিত্তিক সহায়তা আছে; অনলাইন জেনারেটিভ AI পরে API দিয়ে যুক্ত করতে হবে।</p><div class="chatlog" id="chatlog"><div class="bubble bot">হ্যালো! আমি Dina Shawon AI। কীভাবে সাহায্য করতে পারি?\nযেমন: “আমার লাভ কত?”, “বিক্রি বাড়ানোর উপায় বলো”</div></div><form id="chatForm" class="row"><input id="chatInput" placeholder="এখানে লিখো..." autocomplete="off"><button class="primary">পাঠাও</button></form></div></section>
+<section id="products" class="hidden"><h2>পণ্য ম্যানেজমেন্ট</h2><div class="card"><form id="productForm"><div class="field"><label>পণ্যের নাম</label><input id="pname" required placeholder="যেমন: টি-শার্ট"></div><div class="two"><div class="field"><label>ক্রয়মূল্য (৳)</label><input id="pcost" type="number" min="0" required></div><div class="field"><label>বিক্রয়মূল্য (৳)</label><input id="pprice" type="number" min="0" required></div></div><div class="field"><label>স্টক</label><input id="pstock" type="number" min="0" value="0" required></div><button class="primary">পণ্য যোগ করো</button></form></div><div class="card"><h2>পণ্যের তালিকা</h2><div id="productList"></div></div></section>
+<section id="sales" class="hidden"><h2>বিক্রি যোগ করো</h2><div class="card"><form id="saleForm"><div class="field"><label>পণ্য / বিবরণ</label><input id="sname" required placeholder="পণ্যের নাম"></div><div class="two"><div class="field"><label>পরিমাণ</label><input id="sqty" type="number" min="1" value="1" required></div><div class="field"><label>মোট বিক্রির টাকা (৳)</label><input id="samount" type="number" min="0" required></div></div><button class="primary">বিক্রি সেভ করো</button></form></div><div class="card"><h2>বিক্রির হিসাব</h2><div id="salesList"></div></div></section>
+<section id="expenses" class="hidden"><h2>খরচ যোগ করো</h2><div class="card"><form id="expenseForm"><div class="field"><label>খরচের কারণ</label><input id="ename" required placeholder="যেমন: ডেলিভারি চার্জ"></div><div class="field"><label>টাকার পরিমাণ (৳)</label><input id="eamount" type="number" min="0" required></div><button class="primary">খরচ সেভ করো</button></form></div><div class="card"><h2>খরচের তালিকা</h2><div id="expenseList"></div></div></section>
+<section id="customers" class="hidden"><h2>কাস্টমার ম্যানেজমেন্ট</h2><div class="card"><form id="customerForm"><div class="field"><label>কাস্টমারের নাম</label><input id="cname" required></div><div class="field"><label>ফোন নম্বর</label><input id="cphone" inputmode="tel"></div><div class="field"><label>নোট</label><input id="cnote" placeholder="ঠিকানা / পছন্দ / বাকি"></div><button class="primary">কাস্টমার যোগ করো</button></form></div><div class="card"><div id="customerList"></div></div></section>
+<section id="reports" class="hidden"><h2>ব্যবসার রিপোর্ট</h2><div class="card" id="reportContent"></div><div class="card"><button onclick="exportData()">JSON ব্যাকআপ</button> <button onclick="exportCSV()">CSV রিপোর্ট</button> <button class="danger" onclick="resetData()">সব ডেটা মুছুন</button></div></section>
+</main><footer>DINA SHAWON AI • Free starter • Data stays on this device</footer>
+<script>
+const blank={products:[],sales:[],expenses:[],customers:[]};
+let db;try{db=JSON.parse(localStorage.getItem('dsa_data'))||structuredClone(blank)}catch(e){db=JSON.parse(JSON.stringify(blank))}
+function save(){localStorage.setItem('dsa_data',JSON.stringify(db));render()}
+function money(n){return '৳'+Number(n||0).toLocaleString('en-US')}
+function sum(a,k){return a.reduce((s,x)=>s+Number(x[k]||0),0)}
+function showPage(p){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function del(type,id){if(confirm('এই তথ্যটি মুছে ফেলবে?')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function line(title,sub,right,delBtn=''){return `<div class="item"><div class="row"><div><b>${esc(title)}</b><div class="muted">${esc(sub||'')}</div></div><div>${right||''} ${delBtn}</div></div></div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const ts=sum(db.sales,'amount'),te=sum(db.expenses,'amount'),profit=ts-te;
+ totalSales.textContent=money(ts);totalExpenses.textContent=money(te);document.getElementById('profit').textContent=money(profit);productCount.textContent=db.products.length;
+ productList.innerHTML=db.products.map(x=>line(x.name,`ক্রয় ${money(x.cost)} • বিক্রয় ${money(x.price)} • স্টক ${x.stock}`,money(x.price),`<button class="danger" onclick="del('products','${x.id}')">মুছুন</button>`)).join('')||'<p class="muted">পণ্য যোগ করা হয়নি।</p>';
+ salesList.innerHTML=db.sales.slice().reverse().map(x=>line(x.name,`${x.qty} টি • ${x.date}`,money(x.amount),`<button class="danger" onclick="del('sales','${x.id}')">মুছুন</button>`)).join('')||'<p class="muted">বিক্রি নেই।</p>';
+ expenseList.innerHTML=db.expenses.slice().reverse().map(x=>line(x.name,x.date,money(x.amount),`<button class="danger" onclick="del('expenses','${x.id}')">মুছুন</button>`)).join('')||'<p class="muted">খরচ নেই।</p>';
+ customerList.innerHTML=db.customers.map(x=>line(x.name,`${x.phone||'ফোন নেই'} • ${x.note||''}`,'',`<button class="danger" onclick="del('customers','${x.id}')">মুছুন</button>`)).join('')||'<p class="muted">কাস্টমার যোগ করা হয়নি।</p>';
+ const all=[...db.sales.map(x=>({...x,type:'বিক্রি'})),...db.expenses.map(x=>({...x,type:'খরচ'}))].sort((a,b)=>b.id-a.id).slice(0,5);
+ recent.innerHTML=all.map(x=>line(x.name,`${x.type} • ${x.date}`,money(x.amount))).join('')||'এখনো কোনো তথ্য নেই।';
+ reportContent.innerHTML=`<p>মোট বিক্রি: <b class="positive">${money(ts)}</b></p><p>মোট খরচ: <b class="negative">${money(te)}</b></p><p>নিট পার্থক্য: <b>${money(profit)}</b></p><p>মোট পণ্য: ${db.products.length}</p><p>মোট বিক্রির এন্ট্রি: ${db.sales.length}</p><p>মোট কাস্টমার: ${db.customers.length}</p><small>নিট পার্থক্য = রেকর্ড করা বিক্রি − রেকর্ড করা খরচ। পণ্যের ক্রয়মূল্য আলাদা করে খরচে না দিলে প্রকৃত লাভ নাও হতে পারে।</small>`;
+}
+function add(form,type,obj){form.addEventListener('submit',e=>{e.preventDefault();db[type].push({id:Date.now()+Math.random(),date:new Date().toLocaleDateString('bn-BD'),...obj()});save();form.reset();alert('সেভ হয়েছে!')})}
+add(productForm,'products',()=>({name:pname.value.trim(),cost:+pcost.value,price:+pprice.value,stock:+pstock.value}));
+add(saleForm,'sales',()=>({name:sname.value.trim(),qty:+sqty.value,amount:+samount.value}));
+add(expenseForm,'expenses',()=>({name:ename.value.trim(),amount:+eamount.value}));
+add(customerForm,'customers',()=>({name:cname.value.trim(),phone:cphone.value.trim(),note:cnote.value.trim()}));
+chatForm.addEventListener('submit',e=>{e.preventDefault();let q=chatInput.value.trim();if(!q)return;addBubble(q,'user');chatInput.value='';let a=reply(q);setTimeout(()=>addBubble(a,'bot'),120)});
+function addBubble(t,cls){let d=document.createElement('div');d.className='bubble '+cls;d.textContent=t;chatlog.appendChild(d);chatlog.scrollTop=chatlog.scrollHeight}
+function reply(q){let s=q.toLowerCase(),sales=sum(db.sales,'amount'),cost=sum(db.expenses,'amount');
+ if(/লাভ|profit/.test(s))return `রেকর্ড করা বিক্রি ${money(sales)} এবং খরচ ${money(cost)}। পার্থক্য ${money(sales-cost)}। পণ্যের ক্রয়মূল্যও খরচে যোগ করো।`;
+ if(/বিক্রি|sales/.test(s))return `এখন পর্যন্ত মোট বিক্রি ${money(sales)}। নিয়মিত বিক্রির তথ্য যোগ করো এবং কোন পণ্য বেশি বিক্রি হচ্ছে তা লিখে রাখো।`;
+ if(/খরচ|expense/.test(s))return `এখন পর্যন্ত রেকর্ড করা খরচ ${money(cost)}। প্রতিদিনের ছোট-বড় সব খরচ যোগ করলে হিসাব ভালো থাকবে।`;
+ if(/পণ্য|product|স্টক/.test(s))return `তোমার পণ্যের সংখ্যা ${db.products.length}। স্টক নিয়মিত আপডেট রাখো এবং কম স্টকের পণ্য আগে অর্ডার করো।`;
+ if(/কাস্টমার|customer/.test(s))return `কাস্টমার তালিকায় ${db.customers.length} জন আছে। ক্রেতার অনুমতি নিয়ে যোগাযোগের তথ্য সংরক্ষণ করো এবং ভালো সার্ভিস দাও।`;
+ if(/বাড়াও|বাড়াও|marketing|মার্কেটিং/.test(s))return 'বিক্রি বাড়ানোর ৫টি উপায়:\\n১. পরিষ্কার পণ্যের ছবি ও দাম দাও।\\n২. Facebook-এ নিয়মিত পোস্ট করো।\\n৩. দ্রুত মেসেজের উত্তর দাও।\\n৪. পুরোনো কাস্টমারকে নতুন অফার জানাও।\\n৫. প্রতিদিন বিক্রি ও খরচ লিখে রাখো।';
+ return 'আমি এখন অফলাইন বেসিক সহকারী। আমাকে “আমার লাভ কত?”, “বিক্রি কত?”, “খরচ কত?”, “বিক্রি বাড়ানোর উপায় বলো” এভাবে প্রশ্ন করো। পূর্ণ AI কথোপকথনের জন্য পরে AI API সংযোগ করতে হবে।';
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'dina-shawon-ai-backup.json')}
+function exportCSV(){let rows=[['Type','Name','Amount','Date'],...db.sales.map(x=>['Sale',x.name,x.amount,x.date]),...db.expenses.map(x=>['Expense',x.name,x.amount,x.date])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'dina-shawon-ai-report.csv')}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('সব ডেটা স্থায়ীভাবে মুছে ফেলবে? আগে ব্যাকআপ নাও।')){db=JSON.parse(JSON.stringify(blank));save()}}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script></body></html>
